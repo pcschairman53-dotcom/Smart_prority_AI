@@ -21,6 +21,12 @@ def predict(
     deadline: int,
     estimated_time: int
 ):
+    DEFAULT_TASK = task_encoder.classes_[0]
+
+if task not in task_encoder.classes_:
+    print(f"Unknown task: {task}")
+    task = DEFAULT_TASK
+
     task_encoded = task_encoder.transform([task])[0]
     category_encoded = category_encoder.transform([category])[0]
     priority_encoded = priority_encoder.transform([priority])[0]
